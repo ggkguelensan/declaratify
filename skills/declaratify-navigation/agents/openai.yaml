@@ -1,0 +1,4 @@
+interface:
+  display_name: "Declaratify Navigation"
+  short_description: "Design route and navigation responsibility seams"
+  default_prompt: "Use $declaratify-navigation to review this route, URL-state, and navigation workflow."

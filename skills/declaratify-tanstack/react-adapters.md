@@ -14,7 +14,8 @@ React may call:
 
 ## Not owned by React
 
-React should not own cache key construction, reusable options contracts, mutation
-invalidation policy, canonical routing decisions, or app workflows involving
-Effector/external systems. Move those to TanStack factories/routes or Effector
-models before polishing JSX.
+React should not own cache key construction, reusable options contracts,
+mutation invalidation policy, canonical navigation decisions, or app workflows
+involving Effector/external systems. Route generic navigation to
+`declaratify-navigation`, TanStack mechanics to its factories/routes, and
+workflow to Effector models before polishing JSX.

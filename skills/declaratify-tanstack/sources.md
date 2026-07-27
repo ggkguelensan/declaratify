@@ -25,6 +25,10 @@ boundaries.
 ## Sibling skills
 
 - [../declaratify/SKILL.md](../declaratify/SKILL.md) — root routing workflow.
+- [../declaratify-navigation/SKILL.md](../declaratify-navigation/SKILL.md) —
+  router-independent URL and navigation contracts.
+- [../declaratify-schema/SKILL.md](../declaratify-schema/SKILL.md) — path/search
+  runtime parsing and input/output types.
 - [../declaratify-ts/SKILL.md](../declaratify-ts/SKILL.md) — language mechanics.
 - [../declaratify-react/SKILL.md](../declaratify-react/SKILL.md) — React thin UI.
 - [../declaratify-effector/SKILL.md](../declaratify-effector/SKILL.md) — app model

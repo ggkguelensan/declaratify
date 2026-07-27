@@ -4,9 +4,10 @@ Use this file when URL state, route search, or query keys drift.
 
 ## URL state
 
-Search params are route-owned state. Parse and normalize them at the route edge
-with schemas or typed validators. Components should consume typed search, not
-parse URL strings.
+`declaratify-navigation` owns what search state means in the public URL, and
+`declaratify-schema` owns its runtime input/output parser. This facet implements
+those decisions with TanStack Router. Components should consume typed search,
+not parse URL strings.
 
 ## loaderDeps and keys
 
@@ -16,10 +17,11 @@ change route data or cache identity.
 
 ## Canonical redirects
 
-Canonical URL decisions belong to route guards/helpers. Preserve or drop search
-params intentionally; never by accident.
+Canonical URL decisions belong to the navigation contract. Implement them with
+TanStack route guards/helpers and preserve or drop search values intentionally.
 
 ## Effector seam
 
-If URL search starts an app workflow, TanStack owns parsing and canonicalization;
-Effector owns the workflow triggered by the typed route input.
+If URL search starts an app workflow, navigation owns URL meaning,
+`declaratify-schema` owns parsing, TanStack adapts the typed route input, and
+Effector owns the workflow triggered by it.
