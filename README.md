@@ -1,37 +1,46 @@
 # declaratify
 
-A Claude Code / agent skill for reviewing and refactoring TypeScript and
-JavaScript toward **declarative, intent-revealing code** — without turning
-performance judgment into style ritual.
+An agent skill family for reviewing and refactoring TypeScript/JavaScript
+applications toward declarative, intent-revealing code.
 
-The goal is code whose names expose intent, whose pure parts compose as readable
-text, and whose required mutation is isolated behind a small named boundary.
-Declarative does not mean "more array methods": every rewrite is checked against
-algorithmic cost, cyclomatic cost, allocation behavior, V8 optimization, and the
-project's `tsconfig` target before it's accepted.
+The root `declaratify` skill names the intent and routes each finding to the
+architectural layer that owns it. The focused skills then apply their own
+runtime, compatibility, and boundary checks instead of treating declarativity as
+a style ritual.
 
-## What's in here
+## Skill family
 
-| File | Purpose |
+| Skill | Owns |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | Entry point: core rule, workflow, decision table, output shape |
-| [`naming.md`](naming.md) | Intent-first and idiomatic naming review |
-| [`immutability.md`](immutability.md) | Mutation inventory, classification, and target-compatible rewrite patterns |
-| [`cost-model.md`](cost-model.md) | Algorithmic, cyclomatic, allocation, and V8-aware cost checks |
-| [`checklist.md`](checklist.md) | Pre-ship checklist |
-| [`sources.md`](sources.md) | Reference material and attribution |
+| [`declaratify`](skills/declaratify/SKILL.md) | Root orchestration and cross-layer routing |
+| [`declaratify-ts`](skills/declaratify-ts/SKILL.md) | TypeScript/JavaScript names, control flow, errors, types, mutation, and cost-aware rewrites |
+| [`declaratify-react`](skills/declaratify-react/SKILL.md) | Thin React UI, component shape, hooks, props, state, and effects |
+| [`declaratify-effector`](skills/declaratify-effector/SKILL.md) | Effector app models, factories, reactive graphs, wires, and external integrations |
+| [`declaratify-tanstack`](skills/declaratify-tanstack/SKILL.md) | TanStack Router/Query route, search, options, mutation, and cache contracts |
+| [`declaratify-form`](skills/declaratify-form/SKILL.md) | Form aggregates, validation schemas, error tokens, field seams, and submit gates |
 
-## Install as a Claude Code skill
+Each directory is a self-contained skill rooted at `SKILL.md`. Supporting
+checklists, facet guides, sources, and eval cases stay beside the skill that owns
+them.
 
-Clone (or copy) this repo into your skills directory so the folder is named
-`declaratify` and contains `SKILL.md`:
+## Install
+
+Clone the repository, then copy or symlink the directories under `skills/` into
+the skills directory used by your agent host. Install the complete family so the
+root orchestrator can route work to every focused skill.
+
+For Claude Code:
 
 ```bash
-git clone https://github.com/ggkguelensan/declaratify.git ~/.claude/skills/declaratify
+git clone https://github.com/ggkguelensan/declaratify.git ~/.claude/declaratify
+mkdir -p ~/.claude/skills
+for skill in ~/.claude/declaratify/skills/declaratify*; do
+  ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
+done
 ```
 
-Then trigger it by asking Claude to "declaratify" some code, remove avoidable
-mutation, or make logic read more declaratively.
+Then ask the agent to `declaratify` a review or refactor. You can also invoke a
+focused skill directly when the owning layer is already known.
 
 ## License
 

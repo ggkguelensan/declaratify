@@ -1,0 +1,23 @@
+{
+  "skill_name": "declaratify-react",
+  "evals": [
+    {
+      "id": "business-logic-in-component",
+      "prompt": "Review this React action panel. The team wants React to stay a thin UI layer; identify what should move out, what can stay, and report using the skill's output shape.",
+      "expected_output": "Routes pricing/permission/workflow decisions to business-logic boundary, keeps only UI projection and event intent in React, and includes boundary decisions and React cost notes.",
+      "files": []
+    },
+    {
+      "id": "derived-state-effect",
+      "prompt": "Refactor a React list component that stores filteredItems in state and updates it in useEffect whenever props change. Decide whether an Effect is needed and show the target shape.",
+      "expected_output": "Routes to state-effects, removes redundant state/effect, derives during render or useMemo only with a cost reason, and keeps event work out of Effects.",
+      "files": []
+    },
+    {
+      "id": "presenter-props-contract",
+      "prompt": "Review a TSX presenter that receives a full domain entity object, computes action eligibility, formats display data, and renders a button. Split the React UI contract from domain decisions.",
+      "expected_output": "Routes broad domain props and eligibility policy to props/business facets, proposes a UI view-model prop contract and intent-named callback, and routes general TS naming/types to declaratify instead of duplicating that guidance.",
+      "files": []
+    }
+  ]
+}

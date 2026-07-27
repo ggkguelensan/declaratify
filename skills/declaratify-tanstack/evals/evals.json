@@ -1,0 +1,23 @@
+{
+  "skill_name": "declaratify-tanstack",
+  "evals": [
+    {
+      "id": "route-cache-boundary",
+      "prompt": "Review a TanStack route that parses search params, fetches three resources in beforeLoad, canonical-redirects, reads queryClient.getQueryData in head, and renders via useLoaderData. Decide ownership.",
+      "expected_output": "Routes URL/search validation and canonical redirects to route contracts, cache population to QO factories and loader/cache lifecycle, app workflow/external integrations to Effector, React rendering to adapter/UI, and TS mechanics to declaratify-ts.",
+      "files": []
+    },
+    {
+      "id": "qo-mo-factory-invalidation",
+      "prompt": "Refactor a component with inline useQuery, inline useMutation, raw query keys, and invalidateQueries({ queryKey: ['order', 'list'] }). Propose the target options factories.",
+      "expected_output": "Introduces orderQO/orderMO with hierarchical as const keys, params in keys, signal-aware queryFn, one mutation variables object, factory-derived invalidation, and React as a direct adapter.",
+      "files": []
+    },
+    {
+      "id": "effector-tanstack-bridge",
+      "prompt": "A checkout flow uses React hooks to sequence create checkout, apply promo, poll payment status, navigate, toast, and invalidate cache. Split TanStack, Effector, and React ownership.",
+      "expected_output": "Keeps QO/MO/cache/client primitives in TanStack, moves workflow, polling/event semantics, external integrations, and observer lifecycle to Effector, and leaves React with form/UI state plus intent callbacks.",
+      "files": []
+    }
+  ]
+}

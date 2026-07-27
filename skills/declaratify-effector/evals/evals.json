@@ -1,0 +1,23 @@
+{
+  "skill_name": "declaratify-effector",
+  "evals": [
+    {
+      "id": "hook-workflow-to-model",
+      "prompt": "Review a custom React hook that uses useQuery, localStorage cooldowns, useEffect, analytics, and useUnit popup events to decide when to show a promo. Split ownership for this architecture.",
+      "expected_output": "Routes durable workflow, storage policy, analytics, and popup decision to Effector model/effect/Gate layers; keeps the hook as a React adapter; routes query options/cache primitives to declaratify-tanstack and TS mechanics to declaratify-ts.",
+      "files": []
+    },
+    {
+      "id": "cross-model-wire",
+      "prompt": "Design the ownership for a widget interaction that combines transport clicks, visible entity state, cart actions, popover state, and viewport movement.",
+      "expected_output": "Chooses a .wire.model layer with typed WireDeps, $$ model deps and $ store deps, sample/splitMap routing, pure helper extraction, and no React-owned orchestration.",
+      "files": []
+    },
+    {
+      "id": "queryclient-bridge",
+      "prompt": "Review an Effector model that injects QueryClient, starts polling, updates stores, invalidates cache, and emits navigation/toast events. Decide what Effector owns versus TanStack.",
+      "expected_output": "Keeps query keys/options/cache lifetime in TanStack, keeps app timing, polling semantics, external integration workflow, and Gate observer lifecycle in Effector, and reports lifecycle notes for teardown and cache dedupe risks.",
+      "files": []
+    }
+  ]
+}
