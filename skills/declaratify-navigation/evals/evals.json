@@ -1,0 +1,25 @@
+{
+  "skill_name": "declaratify-navigation",
+  "evals": [
+    {
+      "id": "url-filter-state",
+      "prompt": "A product page stores filters and pagination in local React state, so reload, back, and shared links lose the selected view. Review the navigation contract.",
+      "expected_output": "Moves shareable filter and pagination state into a declared search-parameter contract, routes runtime parsing to declaratify-schema, defines defaults and canonical serialization, and verifies direct entry, reload, back/forward, and malformed input. Keeps purely ephemeral UI state out of the URL."
+    },
+    {
+      "id": "permission-inside-guard",
+      "prompt": "A router beforeLoad callback fetches permissions and implements all operation eligibility rules before redirecting to a target or an error page.",
+      "expected_output": "Keeps redirect adaptation in navigation but moves permission and operation eligibility behind a business-logic interface. Routes transport and cached data to their owners, specifies replace/push behavior, and makes the decision testable without booting the router."
+    },
+    {
+      "id": "effect-driven-navigation",
+      "prompt": "After submit, a React effect watches mutation success and calls navigate('/resources/' + id). Sometimes it navigates twice in development.",
+      "expected_output": "Removes Effect-driven navigation and makes the successful command outcome trigger one explicit navigation transition. Names the destination contract, chooses push or replace deliberately, preserves link semantics elsewhere, and routes mutation/cache behavior away from navigation."
+    },
+    {
+      "id": "router-rewrite-by-syntax",
+      "prompt": "Rewrite a working React Router application to TanStack Router because typed search APIs look cleaner. The app has SSR loaders, redirects, scroll restoration, and pending boundaries.",
+      "expected_output": "Rejects a syntax-only migration. Requires contract and lifecycle evidence, compares direct entry, SSR loader execution, redirects, pending/error states, revalidation, search input/output, scroll restoration, and migration cost before choosing an adapter."
+    }
+  ]
+}

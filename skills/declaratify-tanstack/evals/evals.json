@@ -1,0 +1,23 @@
+{
+  "skill_name": "declaratify-tanstack",
+  "evals": [
+    {
+      "id": "route-cache-boundary",
+      "prompt": "Review a TanStack route that parses search params, fetches three resources in beforeLoad, canonical-redirects, reads queryClient.getQueryData in head, and renders via useLoaderData. Decide ownership.",
+      "expected_output": "Routes URL meaning, canonical destinations, redirects, and navigation lifecycle to declaratify-navigation; runtime search parsing to declaratify-schema; TanStack-specific route wiring and cache population to adapter/QO and loader-cache facets; app workflow to Effector; React rendering to UI; and language mechanics to declaratify-ts.",
+      "files": []
+    },
+    {
+      "id": "qo-mo-factory-invalidation",
+      "prompt": "Refactor a component with inline useQuery, inline useMutation, raw query keys, and invalidateQueries({ queryKey: ['resource', 'list'] }). Propose the target options factories.",
+      "expected_output": "Introduces resourceQO/resourceMO with hierarchical as const keys, params in keys, signal-aware queryFn, one mutation variables object, factory-derived invalidation, and React as a direct adapter.",
+      "files": []
+    },
+    {
+      "id": "effector-tanstack-bridge",
+      "prompt": "A multi-step workflow uses React hooks to start an operation, apply an option, poll status, navigate, notify, and invalidate cache. Split TanStack, Effector, and React ownership.",
+      "expected_output": "Keeps QO/MO/cache/client primitives in TanStack, routes the destination and transition semantics to declaratify-navigation, moves workflow, polling/event semantics, external integrations, and observer lifecycle to Effector, and leaves React with form/UI state plus intent callbacks.",
+      "files": []
+    }
+  ]
+}

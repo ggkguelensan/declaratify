@@ -1,0 +1,25 @@
+{
+  "skill_name": "declaratify-schema",
+  "evals": [
+    {
+      "id": "client-zod-classic-default",
+      "prompt": "A shared browser/server form package imports regular zod and defines all schemas with method chains. The team wants to add another client-side schema. Review the schema choice.",
+      "expected_output": "Classifies the package as isomorphic and defaults new Zod work to Zod 4 Mini through import * as z from 'zod/mini'. Requires functional wrappers and checks instead of Classic chains, asks for the real client bundle to be measured, and permits regular Zod only with an explicit compatibility, migration-risk, proven server-only, or accepted measured-cost exception."
+    },
+    {
+      "id": "vendor-neutral-consumer",
+      "prompt": "We are building a reusable form resolver and currently type its schema parameter as ZodType, but some consumers use Valibot or ArkType. What should the public interface accept?",
+      "expected_output": "Selects StandardSchemaV1 as the consumer seam because the resolver needs vendor-neutral validation and input/output inference. Treats validate as potentially async, handles value versus issues, and keeps a vendor-specific interface only if the resolver genuinely needs vendor metadata, transforms, configuration, or richer issue details."
+    },
+    {
+      "id": "schema-absorbs-business-policy",
+      "prompt": "A command schema calls availability and permission services inside async refinements to decide whether the current user may perform an operation. Is that the right schema boundary?",
+      "expected_output": "Keeps structural validation in the schema but routes availability, authorization, and current-state decisions to business logic. Names the schema as the untrusted-input boundary and the use case as the contextual decision owner, preserving an explicit async workflow rather than hiding external orchestration inside schema refinements."
+    },
+    {
+      "id": "zod-valibot-migration",
+      "prompt": "Replace Zod with Valibot in a client package because Valibot is smaller. The current schemas use defaults, transforms, strict objects, async refinements, and localized error mapping.",
+      "expected_output": "Rejects a mechanical syntax migration. Requires behavioral parity for accepted values, unknown-key behavior, defaults, transforms, async checks, input/output inference, issue paths, localization mapping, and the actual bundled result before accepting the adapter change."
+    }
+  ]
+}

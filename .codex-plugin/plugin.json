@@ -1,0 +1,42 @@
+{
+  "name": "declaratify",
+  "version": "0.1.0",
+  "description": "Responsibility-first skills for declarative TypeScript and JavaScript application design.",
+  "author": {
+    "name": "ggkguelensan",
+    "url": "https://github.com/ggkguelensan"
+  },
+  "homepage": "https://github.com/ggkguelensan/declaratify",
+  "repository": "https://github.com/ggkguelensan/declaratify",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "typescript",
+    "react",
+    "effector",
+    "tanstack",
+    "architecture"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "declaratify",
+    "shortDescription": "Responsibility-first declarative application reviews",
+    "longDescription": "Review and refactor TypeScript and JavaScript applications by assigning each decision to its owning layer before selecting frameworks and tools.",
+    "developerName": "ggkguelensan",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review this feature with declaratify.",
+      "Find misplaced responsibilities in this code.",
+      "Make this TypeScript flow self-describing."
+    ],
+    "websiteURL": "https://github.com/ggkguelensan/declaratify",
+    "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+    "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "brandColor": "#2563EB"
+  }
+}
