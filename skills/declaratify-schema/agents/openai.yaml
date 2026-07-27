@@ -1,0 +1,4 @@
+interface:
+  display_name: "Declaratify Schema"
+  short_description: "Design runtime schema boundaries and adapters"
+  default_prompt: "Use $declaratify-schema to choose and design a runtime schema boundary for this code."

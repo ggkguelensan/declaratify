@@ -14,6 +14,7 @@ a style ritual.
 | --- | --- |
 | [`declaratify`](skills/declaratify/SKILL.md) | Root orchestration and cross-layer routing |
 | [`declaratify-ts`](skills/declaratify-ts/SKILL.md) | TypeScript/JavaScript names, control flow, errors, types, mutation, and cost-aware rewrites |
+| [`declaratify-schema`](skills/declaratify-schema/SKILL.md) | Runtime validation boundaries, input/output contracts, validator selection, and Standard Schema interoperability |
 | [`declaratify-react`](skills/declaratify-react/SKILL.md) | Thin React UI, component shape, hooks, props, state, and effects |
 | [`declaratify-effector`](skills/declaratify-effector/SKILL.md) | Effector app models, factories, reactive graphs, wires, and external integrations |
 | [`declaratify-tanstack`](skills/declaratify-tanstack/SKILL.md) | TanStack Router/Query route, search, options, mutation, and cache contracts |

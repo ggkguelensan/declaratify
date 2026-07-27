@@ -26,13 +26,14 @@ RHF. Never migrate the form aggregate into an Effector store.
 
 ## One schema
 
-Validation truth is a single zod/v4-mini schema — one schema per form, chosen
-for bundle size. a single zod/v4-mini schema is the validation truth: if
+Validation truth is a single runtime schema. When Zod is selected for a client
+or isomorphic form, default to Zod 4 Mini through `zod/mini`. If
 validation logic is scattered across inline `if`s, per-field validators, or a
 second schema, that is a finding. Converge it into the one schema.
 
-Import it as `import * as z from 'zod/v4-mini'`. A `import { z } from 'zod'` or
-a full-`zod` import in a form module is drift — flag it.
+Import it as `import * as z from 'zod/mini'`. A `import { z } from 'zod'` or
+a full-`zod` import in a client or isomorphic form module requires an explicit
+exception under `declaratify-schema`.
 
 Bake no i18n into the schema. No `t\`\`` inside the schema (that string is
 non-reactive and will not re-translate on locale change). The schema carries
@@ -40,9 +41,10 @@ code-tokens only; Lingui renders text downstream.
 
 ## Resolver wiring
 
-Wire the schema into RHF with standardSchemaResolver from @hookform/resolvers/standard-schema, not zodResolver. `zodResolver` is
-incompatible with v4-mini — seeing it paired with a v4-mini schema is a
-guaranteed finding, replace it.
+Prefer `standardSchemaResolver` from `@hookform/resolvers/standard-schema` when
+the form contract should remain portable across Zod, Valibot, ArkType, and other
+Standard Schema implementations. Current `zodResolver` supports Zod 4 Mini; use
+it only when Zod-specific resolver behavior is intentionally part of the seam.
 
 Prefer the shared `useValidatedForm(schema, opts)` binding, which fixes the
 resolver, the `onBlur` / `onChange` modes, and derives `isSubmittable` in one
@@ -57,13 +59,13 @@ a string-literal token attached via the options object `{ error: TOKEN }`
 exhaustive `matchFieldError` switch live in declaratify-ts — this facet only
 asserts the tokens originate in the schema, never in `t\`\``.
 
-## v4-mini is not chainable
+## Zod Mini uses functional checks
 
-zod/v4-mini is not chainable. This is the API trap that separates v4-mini from
-v3 and from full v4. Do not review a v4-mini schema as if `.email()`,
-`.min()`, `.refine()` chain off a builder — they do not.
+Zod Mini does not expose the full method-heavy Zod Classic API. Do not review a
+Mini schema as if `.email()`, `.min()`, or `.refine()` should chain from every
+builder.
 
-What correct v4-mini looks like:
+What correct Zod Mini looks like:
 
 - `z.email({ error: TOKEN })` — the validator is a standalone factory taking the
   options object, not `z.string().email(...)`.
@@ -71,9 +73,9 @@ What correct v4-mini looks like:
   checks are passed to `.check()`, not chained.
 - a custom refinement pushes ctx.issues.push, not v3's ctx.addIssue —
   `ctx.issues.push({ code: 'custom', message: TOKEN, path })`. Any
-  `ctx.addIssue(...)` in a v4-mini schema is a v3 carry-over and a finding.
+  `ctx.addIssue(...)` in a Zod Mini schema is a v3 carry-over and a finding.
 
-Flag these v3 carry-overs when you see them in a v4-mini schema: chained methods
-that no longer exist, `ctx.addIssue` calls, `zodResolver`, and messages passed as
-bare strings instead of `{ error: TOKEN }`. Each is a finding; the fix keeps the
-token values and the field shapes intact.
+Flag these v3 carry-overs when you see them in a Zod Mini schema: chained
+methods that do not exist and `ctx.addIssue` calls. Prefer the options object
+`{ error: TOKEN }` as the local stable-token convention. Keep token values and
+field shapes intact.

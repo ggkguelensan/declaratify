@@ -1,6 +1,13 @@
 # Field decomposition
 
-In this architecture react-hook-form owns the form aggregate, a single zod/v4-mini schema owns validation truth, and two decoupled gates own submittability and error display. This facet governs how that invariant logic gets packaged into components. The rule: the gates are enforced **by construction** inside bound field and submit components, not re-implemented at every call site. Review for hand-rolled repetition of gate wiring, and for the opposite failure — a config-driven form interpreter that tries to erase the JSX.
+In this architecture React Hook Form owns the form aggregate, one runtime schema
+owns validation truth, and two decoupled gates own submittability and error
+display. The schema's input/output contract and adapter choice route to
+`declaratify-schema`; this facet governs how form invariants get packaged into
+components. The rule: the gates are enforced **by construction** inside bound
+field and submit components, not re-implemented at every call site. Review for
+hand-rolled repetition of gate wiring, and for the opposite failure — a
+config-driven form interpreter that tries to erase the JSX.
 
 ## Bound field components
 

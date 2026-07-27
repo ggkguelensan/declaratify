@@ -8,8 +8,10 @@ Use this as the final gate before shipping a declaratify-form review or refactor
   condition, and the meaning of each failure.
 - Form state is owned by React Hook Form with mode `onBlur` and reValidateMode
   `onChange`; it is not mirrored in Effector, zustand, or scattered useState.
-- Validation truth is a single zod/v4-mini schema wired through the
-  standard-schema resolver, not zodResolver.
+- Validation truth is one runtime schema; its input/output contract and adapter
+  decision are routed to `declaratify-schema`.
+- Client or isomorphic Zod forms default to `zod/mini`, and vendor-neutral form
+  bindings prefer the Standard Schema resolver.
 - Every validation issue carries a code-token via the options object, because the
   resolver flattens issues and drops code, params, and origin.
 - The field-error-code union is closed and matched by an exhaustive matcher with a

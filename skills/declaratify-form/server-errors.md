@@ -14,7 +14,7 @@ handling against that invariant, not against whatever ad-hoc rendering the code 
 A backend failure arrives as an untyped transport shape (status, code, params). It
 is not renderable and it is not a token yet. Require an adapter:
 `mapBackendError(err) returns a FieldErrorCode token` — the same `'err.<field>.<reason>'`
-string-literal that the zod/v4-mini schema attaches via `{ error: TOKEN }`.
+string-literal that the zod/mini schema attaches via `{ error: TOKEN }`.
 
 What to look for:
 

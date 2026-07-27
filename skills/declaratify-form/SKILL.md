@@ -15,7 +15,7 @@ description: >
 
 `declaratify-form` makes a form read as one declared aggregate instead of
 scattered input wiring. In this architecture React Hook Form owns the form
-aggregate, a single zod/v4-mini schema is the validation truth, every validation
+aggregate, a single zod/mini schema is the validation truth, every validation
 failure carries a stable code-token bridged to Lingui, and submittability and
 error display are two independent gates. The skill steers form code toward that
 stack and routes everything that is not the form aggregate out to the owning
@@ -24,13 +24,18 @@ sibling.
 ## Boundary
 
 This skill owns the form-aggregate contract: React-Hook-Form-owned form state,
-the zod/v4-mini validation schema wired through the standard-schema resolver, the
-closed field-error-code union matched exhaustively to Lingui, the two decoupled
-submit gates, and the field-component/form-kit decomposition. It does not own how
-a field renders, generic language mechanics, the mutation that produces a server
-error, or reactive app-model orchestration. Route to
+how the runtime schema is wired through the standard-schema resolver, the closed
+field-error-code union matched exhaustively to Lingui, the two decoupled submit
+gates, and the field-component/form-kit decomposition. It does not own the
+schema's general input/output contract or validator choice, how a field renders,
+generic language mechanics, the mutation that produces a server error, or
+reactive app-model orchestration. Route to
 [declaratify](../declaratify/SKILL.md) after naming the form seam.
 
+- Runtime schema ownership, Zod Mini/Zod/Valibot/ArkType selection, input/output
+  divergence, and Standard Schema interoperability route to
+  [declaratify-schema](../declaratify-schema/SKILL.md). This skill owns when the
+  form validates and how issues enter the form aggregate.
 - Field JSX, component shape, the container/presenter split, and the raw input
   affordance route to [declaratify-react](../declaratify-react/SKILL.md); this
   skill owns validation policy, react owns how the field renders.
@@ -51,8 +56,9 @@ Declare the form aggregate; let React Hook Form drive and Lingui speak.
 
 - Own form state in React Hook Form with mode `onBlur` and reValidateMode
   `onChange`; never mirror it in Effector, zustand, or scattered useState.
-- Keep one zod/v4-mini schema as the validation truth, wired through the
-  standard-schema resolver, not zodResolver.
+- Keep one runtime schema as the validation truth, wired through the
+  standard-schema resolver. When Zod is selected for client or isomorphic code,
+  default to `zod/mini`.
 - Attach a code-token to every validation issue via the options object; after the
   resolver the token is the only discriminant that survives.
 - Match the field-error-code union exhaustively with a never-guard matcher into a
@@ -66,9 +72,10 @@ Declare the form aggregate; let React Hook Form drive and Lingui speak.
 
 1. **Name the form job.** Write the one-sentence contract the form expresses:
    the fields, when it may submit, and what each failure means.
-2. **Locate the validation truth.** Confirm a single zod/v4-mini schema wired
-   through the standard-schema resolver; collapse duplicate or imperative
-   validation into it.
+2. **Locate the validation truth.** Confirm a single runtime schema wired
+   through the standard-schema resolver; route its input/output and adapter
+   decision to `declaratify-schema`, and collapse duplicate or imperative
+   validation into the owned contract.
 3. **Audit the error path.** Every issue must carry a code-token; the union must
    be closed and matched by an exhaustive never-guard matcher into Lingui. No
    user-facing text is baked into the schema.
@@ -98,7 +105,7 @@ Report exactly:
 
 | Facet | File | Consult when you see |
 | --- | --- | --- |
-| Schema contract | [schema-contract.md](schema-contract.md) | RHF ownership, zod/v4-mini schema, standard-schema resolver, mode/reValidateMode, safeParse |
+| Schema contract | [schema-contract.md](schema-contract.md) | RHF ownership, zod/mini schema, standard-schema resolver, mode/reValidateMode, safeParse |
 | Error token model | [error-token-model.md](error-token-model.md) | code-tokens, FieldErrorCode union, matchFieldError, never-guard, the Lingui bridge |
 | Submit gates | [submit-gates.md](submit-gates.md) | isSubmittable/isPayable, aria-disabled, preventDefault + trigger, formState.isValid misuse |
 | Field decomposition | [field-decomposition.md](field-decomposition.md) | TextField/SubmitButton, createFormKit factory, per-app UI atoms, config-driven AutoForm |

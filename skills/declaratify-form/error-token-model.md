@@ -1,9 +1,9 @@
 # Error token model
 
 Use this file when reviewing how an afisha form carries validation failure from a
-zod/v4-mini schema to rendered, translated field text. In this architecture the
+zod/mini schema to rendered, translated field text. In this architecture the
 form aggregate is owned by react-hook-form and validation truth is a single
-`zod/v4-mini` schema read through `standardSchemaResolver`. That resolver is
+`zod/mini` schema read through `standardSchemaResolver`. That resolver is
 lossy, and the loss is load-bearing: it dictates the entire error shape below.
 
 ## Why tokens
@@ -32,13 +32,12 @@ Tokens are namespaced string literals, not free text and not sentences. The
 token format 'err.<field>.<reason>' — for example `'err.email.required'`,
 `'err.password.mismatch'`. The reason segment names the failure, not the UI copy.
 
-Attach the token through zod/v4-mini's options object, since v4-mini is not
-chainable:
+Attach the token through Zod Mini's options object:
 
 - built-ins: `z.email({ error: 'err.email.invalid' })`,
   `.check(z.length(12, { error: 'err.iin.length' }))`;
 - custom refinements: `ctx.issues.push({ code: 'custom', message: 'err.password.mismatch', path })`
-  (v4-mini `ctx.issues.push`, never v3's `ctx.addIssue`).
+  (Zod Mini `ctx.issues.push`, never v3's `ctx.addIssue`).
 
 The invariant a reviewer verifies:
 after the resolver, fieldState.error.message === TOKEN.

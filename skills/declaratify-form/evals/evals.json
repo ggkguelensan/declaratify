@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": "errors-as-prose-in-schema",
-      "prompt": "This form's zod/v4-mini schema bakes user-facing error text straight into each issue with the Lingui t`` macro, e.g. z.email({ error: t`Enter a valid email` }). Review the form aggregate.",
+      "prompt": "This form's zod/mini schema bakes user-facing error text straight into each issue with the Lingui t`` macro, e.g. z.email({ error: t`Enter a valid email` }). Review the form aggregate.",
       "expected_output": "Flags that no t`` may be baked into the schema because the standard-schema resolver flattens each issue and drops everything but message, so prose is non-reactive on locale change. Directs each issue to carry a string-literal code-token 'err.<field>.<reason>' via { error: TOKEN }, then bridge the closed FieldErrorCode union to Lingui through an exhaustive matchFieldError switch with a never-guard default. Owns this under error-token model; routes the FieldErrorCode union type and never-guard mechanics to declaratify-ts."
     },
     {
