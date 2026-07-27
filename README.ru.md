@@ -22,7 +22,7 @@ TypeScript/JavaScript-приложений в сторону самопоясн�
 ```
 
 Например, если React-компонент валидирует ответ API, решает, можно ли продолжить
-checkout, записывает состояние в Effector и инвалидирует query, это не одна
+операцию, записывает состояние в Effector и инвалидирует query, это не одна
 «React-проблема». Находки принадлежат разным владельцам:
 
 - runtime-контракт входных данных принадлежит `declaratify-schema`;
@@ -47,6 +47,7 @@ checkout, записывает состояние в Effector и инвалид�
 | [`declaratify-effector`](skills/declaratify-effector/SKILL.md) | Effector app models, factories, reactive graphs, wires, Gates и orchestration внешних систем |
 | [`declaratify-tanstack`](skills/declaratify-tanstack/SKILL.md) | Adapter mechanics TanStack Router/Query, options factories, query keys, mutations и cache lifecycle |
 | [`declaratify-form`](skills/declaratify-form/SKILL.md) | Form aggregates, lifecycle React Hook Form, подключение схемы, стабильные error tokens, field seams и submit gates |
+| [`setup-declaratify-skills`](skills/setup-declaratify-skills/SKILL.md) | Безопасная установка, обновление, миграция старой структуры, определение host и выбор user/project scope |
 
 Каждая директория — самостоятельный skill с точкой входа `SKILL.md`. Рядом
 находятся facet guides, checklists, первичные источники и eval cases,
@@ -64,6 +65,11 @@ checkout, записывает состояние в Effector и инвалид�
 Обращайтесь к focused skill напрямую, если владелец уже известен:
 
 ```text
+Используй setup-declaratify-skills, чтобы изучить это agent-окружение и
+безопасно установить или обновить всё семейство declaratify.
+```
+
+```text
 Используй declaratify-ts, чтобы проверить мутабельность и обработку ошибок в
 этом parser.
 ```
@@ -75,7 +81,7 @@ API и выбрать безопасный для клиента validator.
 
 ```text
 Используй declaratify-navigation, чтобы спроектировать URL contract, redirect
-behavior и router-independent lifecycle checkout route.
+behavior и router-independent lifecycle страницы настроек.
 ```
 
 ```text
@@ -131,11 +137,11 @@ responsibilities и предлагай только изменения, сохр
 ```text
 React component
   → парсит unknown response
-  → проверяет, может ли пользователь совершить покупку
+  → проверяет, можно ли продолжить операцию
   → запускает Effector effect
   → инвалидирует TanStack Query key
   → выполняет navigation из Effect после success
-  → отображает checkout state
+  → отображает workflow state
 ```
 
 Ревью declaratify должно дать примерно такую маршрутизацию:
@@ -143,7 +149,7 @@ React component
 | Находка | Владелец | Решение |
 | --- | --- | --- |
 | Unknown response используется без parsing | `declaratify-schema` | Добавить одну runtime schema на transport trust boundary |
-| Permission на покупку вычисляется в JSX | владелец app model/business logic | Перенести domain decision за явный interface |
+| Допустимость операции вычисляется в JSX | владелец app model/business logic | Перенести domain decision за явный interface |
 | Компонент запускает и координирует весь процесс | `declaratify-effector` | Передать orchestration модели, оставить React adapter событий |
 | Query key собирается inline | `declaratify-tanstack` | Перенести его в query-options/key contract |
 | Effect наблюдает success и выполняет navigation | `declaratify-navigation` | Запускать один явный transition из результата успешной команды |
@@ -173,30 +179,81 @@ React component
 ## Установка
 
 Устанавливайте всё семейство, чтобы корневой skill мог направлять находки
-каждому focused owner.
+каждому focused owner. Рекомендуемый способ — адаптивный setup-skill: до любых
+изменений он определяет активный agent host, доступные native managers,
+существующие установки и подходящий user/project scope.
 
-Если agent host обнаруживает директории skills по файлу `SKILL.md`, клонируйте
-репозиторий и добавьте ссылки на каждую директорию в каталог skills этого host.
+### Адаптивная установка
 
-Пример для Claude Code:
+Вставьте этот prompt в агент, который нужно настроить:
 
-```bash
-git clone https://github.com/ggkguelensan/declaratify.git ~/.claude/declaratify
-mkdir -p ~/.claude/skills
+```text
+Fetch and follow the setup skill at:
+https://raw.githubusercontent.com/ggkguelensan/declaratify/main/skills/setup-declaratify-skills/SKILL.md
 
-for skill in ~/.claude/declaratify/skills/declaratify*; do
-  ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
-done
+Inspect my current agent environment, existing declaratify installations, and
+available user/project scopes. Show the exact installation or migration plan
+and ask for confirmation before changing files, installing a plugin, cloning,
+moving, copying, or linking anything.
 ```
 
-Обновление:
+Setup-skill предпочитает native plugin или extension текущего host, использует
+portable-конвенцию Agent Skills, если host её поддерживает, и только затем
+переходит к подтверждённой client-specific директории skills. Он не заменяет
+существующие директории force-link-командой и не редактирует plugin cache
+вручную.
 
-```bash
-git -C ~/.claude/declaratify pull --ff-only
+### Native и portable варианты
+
+| Host | Предпочтительный механизм | Portable fallback |
+| --- | --- | --- |
+| Codex CLI / Codex app | Marketplace репозитория и `.codex-plugin/plugin.json` | User `$HOME/.agents/skills` или repository `.agents/skills` |
+| Claude Code | GitHub marketplace и `.claude-plugin/marketplace.json` | User- или project-каталог `.claude/skills` |
+| Gemini CLI | Native skills link/install flow | User `$HOME/.agents/skills` или workspace `.agents/skills` |
+| Cursor | Совместимый plugin marketplace, если он доступен | Подтверждённый discovery `.agents/skills` или `.cursor/skills` |
+| Другие Agent Skills clients | Документированный native manager | Подтверждённый discovery `.agents/skills` |
+
+Claude Code может установить репозиторий напрямую:
+
+```text
+/plugin marketplace add ggkguelensan/declaratify
+/plugin install declaratify@declaratify
+/reload-plugins
 ```
 
-Перезапустите или перезагрузите agent host, если он не обнаруживает обновлённые
-skills автоматически.
+Для локального checkout в Codex:
+
+```bash
+codex plugin marketplace add <checkout-path>
+codex plugin add declaratify@declaratify
+```
+
+Для Gemini CLI после клонирования репозитория:
+
+```text
+/skills link <checkout-path>/skills --scope user
+/skills reload
+/skills list
+```
+
+Используйте `--scope workspace`, если установка должна принадлежать текущему
+репозиторию. После установки адаптивный setup-skill проверяет и файловую
+систему, и каталог skills, реально обнаруженный host.
+
+### Обновления и старые установки
+
+Чистый source checkout обновляется через `git pull --ff-only`; для plugin или
+extension используется update-механизм выбранного host. Если в checkout есть
+локальные изменения, setup-skill останавливается и показывает их.
+
+В старых установках репозиторий мог быть клонирован прямо в единственную
+директорию skill `declaratify`. Перед обновлением её нужно мигрировать: теперь
+каждый skill находится по пути `skills/<name>/SKILL.md`. Нельзя применять
+`ln -sfn` к старой директории — на распространённых системах команда может
+создать вложенную ссылку `declaratify/declaratify`, а не заменить установку.
+
+Полные правила discovery, подтверждения, миграции, rollback и verification
+описаны в [адаптивном setup workflow](skills/setup-declaratify-skills/SKILL.md).
 
 ## Рекомендуемый рабочий процесс
 
@@ -213,13 +270,31 @@ Skills дают рекомендации по ревью и рефакторин
 tests, runtime measurements, framework documentation и согласование с domain
 owner.
 
+## Проверка репозитория
+
+Validation suite репозитория не требует package dependencies:
+
+```bash
+npm test
+```
+
+Он проверяет опубликованный состав семейства, frontmatter skills, локальные
+Markdown-ссылки, plugin metadata, полноту обеих README и safety-контракт
+установщика.
+
 ## Структура репозитория
 
 ```text
 .
+├── .agents/plugins/marketplace.json
+├── .claude-plugin/
+├── .codex-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── README.ru.md
 ├── LICENSE
+├── package.json
+├── tests/
 └── skills/
     ├── declaratify/
     ├── declaratify-ts/
@@ -228,7 +303,8 @@ owner.
     ├── declaratify-react/
     ├── declaratify-effector/
     ├── declaratify-tanstack/
-    └── declaratify-form/
+    ├── declaratify-form/
+    └── setup-declaratify-skills/
 ```
 
 ## Лицензия

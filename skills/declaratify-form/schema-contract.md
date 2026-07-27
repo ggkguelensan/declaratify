@@ -1,8 +1,8 @@
 # Schema contract
 
-Use this file when reviewing or refactoring an afisha form. Confirm one owner
-holds form state and one schema holds validation truth. Every rule below is
-grounded in the afisha form stack — treat drift from it as a finding.
+Use this file when reviewing or refactoring a form. Confirm one owner holds
+form state and one schema holds validation truth. Treat drift from the declared
+form contract as a finding.
 
 ## State ownership
 
@@ -73,9 +73,9 @@ What correct Zod Mini looks like:
   checks are passed to `.check()`, not chained.
 - a custom refinement pushes ctx.issues.push, not v3's ctx.addIssue —
   `ctx.issues.push({ code: 'custom', message: TOKEN, path })`. Any
-  `ctx.addIssue(...)` in a Zod Mini schema is a v3 carry-over and a finding.
+`ctx.addIssue(...)` in a Zod Mini schema is a v3 carry-over and a finding.
 
 Flag these v3 carry-overs when you see them in a Zod Mini schema: chained
 methods that do not exist and `ctx.addIssue` calls. Prefer the options object
-`{ error: TOKEN }` as the local stable-token convention. Keep token values and
-field shapes intact.
+`{ error: TOKEN }` as the selected stable-token convention. Keep token values
+and field shapes intact.

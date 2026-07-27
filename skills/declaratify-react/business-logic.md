@@ -19,9 +19,9 @@ React may own:
 Move these out of components and React hooks unless the code is only a visual
 mapping:
 
-- pricing, discounts, fees, eligibility, or money rules;
+- prioritization, eligibility, limits, or policy rules;
 - permission, role, access, or feature availability decisions;
-- workflow, inventory, payment, fulfillment, or lifecycle policy;
+- workflow, availability, approval, synchronization, or lifecycle policy;
 - validation that defines domain correctness instead of UI field affordance;
 - API orchestration that decides business sequence rather than syncs view data;
 - data shaping reused outside the current visual component.

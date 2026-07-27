@@ -1,0 +1,21 @@
+{
+  "name": "declaratify",
+  "displayName": "declaratify",
+  "description": "Responsibility-first skills for declarative TypeScript and JavaScript application design.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ggkguelensan"
+  },
+  "homepage": "https://github.com/ggkguelensan/declaratify",
+  "repository": "https://github.com/ggkguelensan/declaratify",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "typescript",
+    "react",
+    "effector",
+    "tanstack",
+    "architecture"
+  ],
+  "skills": "./skills/"
+}

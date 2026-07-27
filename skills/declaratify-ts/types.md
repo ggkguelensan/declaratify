@@ -10,7 +10,7 @@ Explicit annotations earn their place at boundaries, not everywhere:
 
 - **Function signatures** — parameters, and return types on exported/public functions (the caller's contract).
 - **Edge / infrastructural types** — API responses, storage, `postMessage`, anything crossing a process/network boundary.
-- **Domain / contract types** — the shapes defining the model (`BoundingBox`, `SeatStatus`, a discriminated union).
+- **Domain / contract types** — the shapes defining the model (`BoundingBox`, `ResourceStatus`, a discriminated union).
 
 Everywhere else — locals, intermediate derivations, mapper params — let inference
 work. An annotation on a `const` whose initializer already fixes its type is the
@@ -45,11 +45,11 @@ Reach for the three type-level tools instead of a cast:
 key set is needed downstream:
 
 ```ts
-const SEAT_STATUS = {
-  free: { color: '#0a0', selectable: true },
-  held: { color: '#fa0', selectable: false },
-} as const satisfies Record<string, { color: string; selectable: boolean }>;
-// keys stay 'free' | 'held'; each entry checked; SEAT_STATUS.sold is a compile error
+const RESOURCE_STATUS = {
+  ready: { color: '#0a0', actionable: true },
+  pending: { color: '#fa0', actionable: false },
+} as const satisfies Record<string, { color: string; actionable: boolean }>;
+// keys stay 'ready' | 'pending'; each entry is checked
 ```
 
 ## The casts that are correct

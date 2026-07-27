@@ -48,6 +48,6 @@ Keep stable boundary facts in the schema: field shape, finite alternatives,
 formats, structural relationships, and safe normalization.
 
 Keep contextual decisions in business logic: whether this user may perform an
-action, whether inventory is available, whether a transition is legal now, or
+action, whether a required resource is available, whether a transition is legal now, or
 whether another system accepted the operation. A schema may validate the data
 needed for a decision; it must not become the workflow owner.

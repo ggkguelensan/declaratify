@@ -1,25 +1,18 @@
 # Sources
 
-This skill is Ticketon-owned guidance for Effector as the app-model and
-integration orchestration layer. It is shaped by local Afisha code and sibling
-`declaratify-*` boundaries; claims are adapted, not copied as product identity.
+This skill combines the public Effector model with the responsibility boundaries
+defined by the sibling `declaratify-*` skills.
 
-## Local source evidence
+## Effector references
 
-- `packages/widget/assemblies/general-assembly/src/create-general-assembly.ts` —
-  factory-composed widget model graph and assembly-level wires.
-- `packages/widget/core/wires/transport-to-state.wire.model.ts` — typed wire deps
-  and cross-model transport/session routing.
-- `packages/widget/core/wires/seat-interaction.wire.model.ts` — cross-model seat,
-  cart, popover, viewport, and transport orchestration.
-- `packages/widget/core/sources/data-transport/data-sources.domain.model.ts` —
-  fetch/SSE/polling integration represented as model/effect lifecycle.
-- `apps/mini-app/src/app/model/app-init.model.ts` and
-  `apps/mini-app/src/stores/auth.model.ts` — native bridge and app init flows.
-- `apps/web-2/src/entities/event-session/session-meta.model.ts` — Gate-driven
-  TanStack query observer lifecycle.
-- `apps/web-2/src/entities/checkout/model/confirm-checkout.model.ts` — polling
-  modeled as events/effects when cache dedupe would lose semantics.
+- Effector `sample` — declarative event routing between units.
+  https://effector.dev/en/api/effector/sample/
+- Effector `attach` — bind effects to reactive dependencies.
+  https://effector.dev/en/api/effector/attach/
+- Effector React Gates — adapt component lifecycle to an Effector model.
+  https://effector.dev/en/api/effector-react/Gate/
+- Effector testing — isolate model behavior with scopes and `allSettled`.
+  https://effector.dev/en/guides/testing/
 
 ## Sibling skills
 

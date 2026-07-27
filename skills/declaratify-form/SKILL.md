@@ -42,7 +42,7 @@ reactive app-model orchestration. Route to
 - The FieldErrorCode union type, the exhaustive switch with a never-guard, and
   errors-as-data mechanics route to [declaratify-ts](../declaratify-ts/SKILL.md)
   through the declaratify router.
-- The mutation or query that produces a server error (order-create options,
+- The mutation or query that produces a server error (server-write options,
   cache, keys) routes to [declaratify-tanstack](../declaratify-tanstack/SKILL.md);
   this skill owns only the error-to-token adapter.
 - Submit-adjacent reactive orchestration that is genuinely app-model (analytics
@@ -107,7 +107,7 @@ Report exactly:
 | --- | --- | --- |
 | Schema contract | [schema-contract.md](schema-contract.md) | RHF ownership, zod/mini schema, standard-schema resolver, mode/reValidateMode, safeParse |
 | Error token model | [error-token-model.md](error-token-model.md) | code-tokens, FieldErrorCode union, matchFieldError, never-guard, the Lingui bridge |
-| Submit gates | [submit-gates.md](submit-gates.md) | isSubmittable/isPayable, aria-disabled, preventDefault + trigger, formState.isValid misuse |
+| Submit gates | [submit-gates.md](submit-gates.md) | isSubmittable, aria-disabled, preventDefault + trigger, formState.isValid misuse |
 | Field decomposition | [field-decomposition.md](field-decomposition.md) | TextField/SubmitButton, createFormKit factory, per-app UI atoms, config-driven AutoForm |
 | Server errors | [server-errors.md](server-errors.md) | mapBackendError, form.setError, side-channel apiError state |
 | Seam boundaries | [seam-boundaries.md](seam-boundaries.md) | field render shape, TS mechanics, server mutation/cache, or app-model orchestration crossing in |

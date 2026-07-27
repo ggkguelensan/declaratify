@@ -1,26 +1,18 @@
 # Sources
 
-This skill is Ticketon-owned guidance for TanStack Router/Query contracts. It is
-shaped by local Afisha code, local API guidance, and sibling `declaratify-*`
-boundaries.
+This skill combines public TanStack Router and Query guidance with the
+responsibility boundaries defined by sibling `declaratify-*` skills.
 
-## Local source evidence
+## TanStack references
 
-- `apps/mini-app/src/main.tsx` — QueryClient in router context and Effector bridge.
-- `apps/web-2/src/router.tsx` — QueryClient, router context, SSR query integration,
-  hydration/dehydration, and Effector TanStack bridge.
-- `apps/web-2/src/routes/{-$locale}/(common)/cms.{$slug}.tsx` — loader plus cached
-  `head` data.
-- `apps/web-2/src/routes/{-$locale}/(common)/{-$cityOrCategory}/event.{$eventSlug}/index.tsx`
-  — validateSearch, beforeLoad, canonical redirect/notFound, loader context.
-- `apps/web-2/src/pages/event/model/ensure-event-route-data.ts` — route data loader
-  helper that explicitly avoids URL/canonical decision ownership.
-- `apps/mini-app/src/shared/api/queries/event.ts` and `order.ts` — local QO/key
-  factory conventions.
-- `apps/web-2/src/entities/order/queries/orderQO.ts` and `orderMO.ts` — read/write
-  options factory split.
-- `apps/web-2/src/entities/event-session/session-meta.model.ts` — Effector/TanStack
-  Gate-driven observer lifecycle.
+- TanStack Query options — reusable query contracts and type inference.
+  https://tanstack.com/query/latest/docs/framework/react/guides/query-options
+- TanStack Query invalidation — mark related server state stale by key.
+  https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation
+- TanStack Router data loading — route lifecycle and loader dependencies.
+  https://tanstack.com/router/latest/docs/framework/react/guide/data-loading
+- TanStack Router search parameters — typed URL-state validation and transforms.
+  https://tanstack.com/router/latest/docs/framework/react/guide/search-params
 
 ## Sibling skills
 

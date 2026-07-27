@@ -1,20 +1,13 @@
 # Sources
 
-This skill is Ticketon-owned guidance for the afisha form aggregate. It is shaped
-by the local `declaratify` skill, the afisha forms-unification initiative, and
-these library references; claims are adapted, not copied as product identity.
+This skill combines the responsibility boundaries defined by the root
+`declaratify` skill with public form, schema, resolver, and localization
+references.
 
-## Local sources
+## Sibling skill
 
 - [../declaratify/SKILL.md](../declaratify/SKILL.md) — intent-first, facet-routed
   review shape and cost-aware rewrite discipline.
-- Marketplace skill-author guidance — small hub, progressive disclosure, single
-  ownership, validation before ship.
-- Forms-unification initiative FTP-4635 (epic FTP-4638) — unify every afisha form
-  on React Hook Form + zod/mini + the standard-schema resolver +
-  code-token to matcher to Lingui; the two decoupled gates and the closed-token
-  error model; the shared `@afisha/forms` package with useValidatedForm and the
-  createFormKit per-app factory.
 
 ## Library references
 

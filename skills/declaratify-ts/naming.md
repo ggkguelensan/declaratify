@@ -14,21 +14,21 @@ Good names expose *why* a value exists, not just its representation.
 | `data`, `item`, `result` | Name the domain entity or decision |
 | `arr`, `obj`, `map` | Name the collection's meaning |
 | `handle`, `process`, `doStuff` | Name the command or state transition |
-| `flag`, `enabled`, `valid` | Name the predicate: `canRefund`, `hasSeatMap` |
-| `tmp`, `next`, `newValue` | Name the stage: `normalizedPrice`, `selectedSessions` |
+| `flag`, `enabled`, `valid` | Name the predicate: `canPublish`, `hasPermission` |
+| `tmp`, `next`, `newValue` | Name the stage: `normalizedInput`, `selectedItems` |
 
 ## Idiomaticity checks
 
-- Predicates read as questions: `isReady`, `hasTickets`, `canPublish`.
-- Commands use verbs: `registerRoute`, `persistDraft`, `applyDiscount`.
-- Pure derivations use nouns/past participles: `availableSeats`, `normalizedSessions`.
-- Collections are plural or describe the index: `sessionsById`, `pricesByZone`.
+- Predicates read as questions: `isReady`, `hasChanges`, `canPublish`.
+- Commands use verbs: `registerRoute`, `persistDraft`, `applyUpdate`.
+- Pure derivations use nouns/past participles: `availableItems`, `normalizedEntries`.
+- Collections are plural or describe the index: `entriesById`, `valuesByGroup`.
 - Functions returning arrays/objects avoid command names unless they mutate.
 - Names must not lie about side effects: `getUser` should not register/persist/emit.
 
 ## Type names
 
-Same intent-first pass; types read as nouns (`SeatStatus`, `PricedOrder`) — say
+Same intent-first pass; types read as nouns (`ResourceStatus`, `ValidatedCommand`) — say
 what the thing *is* in the domain, not how it is stored.
 
 **Never prefix a type with `I`.** `IPoint` encodes "this is an interface" — a

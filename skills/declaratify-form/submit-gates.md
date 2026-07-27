@@ -25,8 +25,7 @@ Gate 1 decides whether the pay/submit button is enabled. Its truth is eager and
 whole-form:
 submittability comes from schema.safeParse(useWatch({ control })).success.
 Derive it in `useValidatedForm` and name it descriptively — it is
-named isSubmittable in core and isPayable in checkout
-(a checkout alias over the same value). Do NOT gate on
+named `isSubmittable`. Do NOT gate on
 not formState.isValid, which is lazy under onBlur and freezes the button grey:
 under `mode:'onBlur'` a valid but untouched form never flips `isValid` true, so
 the button stays dead.

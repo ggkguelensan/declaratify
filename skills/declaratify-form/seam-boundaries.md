@@ -37,7 +37,7 @@ Each must change owner, not be re-solved inside the form skill:
   every token maps. The form skill *uses* the union to gate i18n; the type
   machinery itself is a declaratify-ts concern, reached through the router.
 
-- **the mutation or query that produces a server error routes to declaratify-tanstack** — order-create mutation options, the query cache, and
+- **the mutation or query that produces a server error routes to declaratify-tanstack** — server-write mutation options, the query cache, and
   the shape of the backend error payload. This skill owns only the
   `mapBackendError(err) → FieldErrorCode → form.setError(field, { message:
   TOKEN })` adapter that lands a server error in the *same*
@@ -67,7 +67,7 @@ pull them back:
 - the `mapBackendError → setError` adapter (the seam *into* the pipeline, not the
   mutation behind it), the `useValidatedForm(schema, opts)` binding, and
   `createFormKit`'s invariant logic (as distinct from the per-app UI atoms it
-  injects) all stay in `@afisha/forms`.
+  injects) all stay in a shared forms module.
 
 When in doubt, ask what the finding is *about*: the input the user sees →
 declaratify-react; the runtime contract → declaratify-schema; the token type →

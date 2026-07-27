@@ -1,6 +1,6 @@
 # Error token model
 
-Use this file when reviewing how an afisha form carries validation failure from a
+Use this file when reviewing how a form carries validation failure from a
 zod/mini schema to rendered, translated field text. In this architecture the
 form aggregate is owned by react-hook-form and validation truth is a single
 `zod/mini` schema read through `standardSchemaResolver`. That resolver is
@@ -35,7 +35,7 @@ token format 'err.<field>.<reason>' — for example `'err.email.required'`,
 Attach the token through Zod Mini's options object:
 
 - built-ins: `z.email({ error: 'err.email.invalid' })`,
-  `.check(z.length(12, { error: 'err.iin.length' }))`;
+  `.check(z.length(12, { error: 'err.code.length' }))`;
 - custom refinements: `ctx.issues.push({ code: 'custom', message: 'err.password.mismatch', path })`
   (Zod Mini `ctx.issues.push`, never v3's `ctx.addIssue`).
 
@@ -61,7 +61,7 @@ What to look for:
   error and cannot smuggle an unknown token.
 
 The union is the contract that makes the matcher total. It lives in
-`@afisha/forms`; the union-type mechanics themselves route to declaratify-ts.
+a shared forms module; the union-type mechanics themselves route to declaratify-ts.
 
 ## Exhaustive matcher
 

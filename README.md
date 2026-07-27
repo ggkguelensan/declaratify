@@ -21,8 +21,8 @@ intent
 ```
 
 For example, a React component that validates an API response, decides whether
-checkout may continue, writes to Effector, and invalidates a query does not have
-one "React problem." The findings belong to different owners:
+an operation may continue, writes to Effector, and invalidates a query does not
+have one "React problem." The findings belong to different owners:
 
 - the runtime input contract belongs to `declaratify-schema`;
 - route identity, URL state, and transition behavior belong to
@@ -46,6 +46,7 @@ The root skill keeps the final review unified after routing those findings.
 | [`declaratify-effector`](skills/declaratify-effector/SKILL.md) | Effector app models, factories, reactive graphs, wires, Gates, and external-system orchestration |
 | [`declaratify-tanstack`](skills/declaratify-tanstack/SKILL.md) | TanStack Router/Query adapter mechanics, options factories, query keys, mutations, and cache lifecycle |
 | [`declaratify-form`](skills/declaratify-form/SKILL.md) | Form aggregates, React Hook Form lifecycle, schema integration, stable error tokens, field seams, and submit gates |
+| [`setup-declaratify-skills`](skills/setup-declaratify-skills/SKILL.md) | Safe installation, updates, legacy migration, host detection, and user/project scope selection |
 
 Each directory is a self-contained skill rooted at `SKILL.md`. Supporting facet
 guides, checklists, primary sources, and eval cases live beside the skill that
@@ -63,6 +64,11 @@ Use the root `declaratify` skill when:
 Use a focused skill directly when the owner is already known:
 
 ```text
+Use setup-declaratify-skills to inspect this agent environment and safely
+install or update the complete declaratify family.
+```
+
+```text
 Use declaratify-ts to review mutation and error handling in this parser.
 ```
 
@@ -73,7 +79,7 @@ response and choose a client-safe validator.
 
 ```text
 Use declaratify-navigation to design the URL contract, redirect behavior, and
-router-independent lifecycle for this checkout route.
+router-independent lifecycle for this settings route.
 ```
 
 ```text
@@ -128,11 +134,11 @@ Given this shape:
 ```text
 React component
   → parses an unknown response
-  → checks whether the user may purchase
+  → checks whether the operation may continue
   → starts an Effector effect
   → invalidates a TanStack Query key
   → navigates from an Effect after success
-  → renders checkout state
+  → renders workflow state
 ```
 
 A declaratify review should produce a routing decision similar to:
@@ -140,7 +146,7 @@ A declaratify review should produce a routing decision similar to:
 | Finding | Owner | Decision |
 | --- | --- | --- |
 | Unknown response is trusted without parsing | `declaratify-schema` | Introduce one runtime schema at the transport trust boundary |
-| Purchase permission is calculated in JSX | app-model/business owner | Move the domain decision behind an explicit interface |
+| Operation eligibility is calculated in JSX | app-model/business owner | Move the domain decision behind an explicit interface |
 | Component starts and coordinates the whole workflow | `declaratify-effector` | Let the model own orchestration; keep React as an event adapter |
 | Query key is assembled inline | `declaratify-tanstack` | Move it into the query-options/key contract |
 | An Effect watches success and navigates | `declaratify-navigation` | Trigger one explicit transition from the successful command outcome |
@@ -169,30 +175,80 @@ The form owns when validation runs and how issues are displayed.
 ## Install
 
 Install the complete family so the root skill can route findings to every
-focused owner.
+focused owner. The recommended method is the adaptive setup skill: it detects
+the active agent host, available native managers, existing installations, and
+user/project scope before proposing any writes.
 
-For an agent host that discovers skill folders containing `SKILL.md`, clone the
-repository and link each skill directory into the host's skills directory.
+### Adaptive installation
 
-Claude Code example:
+Paste this prompt into the agent you want to configure:
 
-```bash
-git clone https://github.com/ggkguelensan/declaratify.git ~/.claude/declaratify
-mkdir -p ~/.claude/skills
+```text
+Fetch and follow the setup skill at:
+https://raw.githubusercontent.com/ggkguelensan/declaratify/main/skills/setup-declaratify-skills/SKILL.md
 
-for skill in ~/.claude/declaratify/skills/declaratify*; do
-  ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
-done
+Inspect my current agent environment, existing declaratify installations, and
+available user/project scopes. Show the exact installation or migration plan
+and ask for confirmation before changing files, installing a plugin, cloning,
+moving, copying, or linking anything.
 ```
 
-To update:
+The setup skill prefers a host-native plugin or extension, uses the portable
+Agent Skills convention when the host supports it, and falls back to a
+confirmed client-specific skills directory. It never force-links over an
+existing directory and never edits a plugin cache directly.
 
-```bash
-git -C ~/.claude/declaratify pull --ff-only
+### Native and portable options
+
+| Host | Preferred mechanism | Portable fallback |
+| --- | --- | --- |
+| Codex CLI / Codex app | Repository marketplace plus `.codex-plugin/plugin.json` | User `$HOME/.agents/skills` or repository `.agents/skills` |
+| Claude Code | GitHub marketplace plus `.claude-plugin/marketplace.json` | User or project `.claude/skills` |
+| Gemini CLI | Native skills link/install flow | User `$HOME/.agents/skills` or workspace `.agents/skills` |
+| Cursor | Compatible plugin marketplace when available | Confirmed `.agents/skills` or `.cursor/skills` discovery |
+| Other Agent Skills clients | Documented native manager | Confirmed `.agents/skills` discovery |
+
+Claude Code can install the repository directly:
+
+```text
+/plugin marketplace add ggkguelensan/declaratify
+/plugin install declaratify@declaratify
+/reload-plugins
 ```
 
-Restart or reload the agent host if it does not discover updated skills
-automatically.
+For a local Codex checkout:
+
+```bash
+codex plugin marketplace add <checkout-path>
+codex plugin add declaratify@declaratify
+```
+
+For Gemini CLI after cloning the repository:
+
+```text
+/skills link <checkout-path>/skills --scope user
+/skills reload
+/skills list
+```
+
+Use `--scope workspace` instead when the installation should belong to the
+current repository. The adaptive setup skill verifies both the filesystem and
+the host's discovered catalog after installation.
+
+### Updates and legacy installs
+
+Update a clean source checkout with `git pull --ff-only`, or use the selected
+host's plugin/extension update mechanism. If the checkout has local changes,
+the setup skill stops and reports them.
+
+Older installations may have cloned the repository directly into one
+`declaratify` skill directory. Migrate those installations before updating:
+the current family stores every skill under `skills/<name>/SKILL.md`. Do not
+use `ln -sfn` against the old directory; on common systems that can create a
+nested `declaratify/declaratify` link instead of replacing it.
+
+See the complete [adaptive setup workflow](skills/setup-declaratify-skills/SKILL.md)
+for discovery, confirmation, migration, rollback, and verification rules.
 
 ## Recommended working pattern
 
@@ -208,13 +264,30 @@ automatically.
 The skills provide review and refactoring judgment. They do not replace project
 tests, runtime measurements, framework documentation, or domain-owner approval.
 
+## Validate the repository
+
+The repository validation suite has no package dependencies:
+
+```bash
+npm test
+```
+
+It checks the published family, skill frontmatter, local Markdown links, plugin
+metadata, bilingual README coverage, and the installer's safety contract.
+
 ## Repository layout
 
 ```text
 .
+├── .agents/plugins/marketplace.json
+├── .claude-plugin/
+├── .codex-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── README.ru.md
 ├── LICENSE
+├── package.json
+├── tests/
 └── skills/
     ├── declaratify/
     ├── declaratify-ts/
@@ -223,7 +296,8 @@ tests, runtime measurements, framework documentation, or domain-owner approval.
     ├── declaratify-react/
     ├── declaratify-effector/
     ├── declaratify-tanstack/
-    └── declaratify-form/
+    ├── declaratify-form/
+    └── setup-declaratify-skills/
 ```
 
 ## License

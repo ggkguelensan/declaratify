@@ -7,11 +7,12 @@ Use this file when writes are inline, duplicated, or mutate cache imprecisely.
 Use `<domain>MO` factories returning `mutationOptions`:
 
 ```ts
-export const orderMO = {
-  refund: () =>
+export const resourceMO = {
+  update: () =>
     mutationOptions({
-      mutationKey: ['order', 'refund'] as const,
-      mutationFn: (variables: RefundOrderVariables) => api.orders.refund(variables),
+      mutationKey: ['resource', 'update'] as const,
+      mutationFn: (variables: UpdateResourceVariables) =>
+        api.resources.update(variables),
     }),
 };
 ```

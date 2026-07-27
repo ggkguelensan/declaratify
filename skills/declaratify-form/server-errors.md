@@ -1,7 +1,7 @@
 # Server errors
 
 Use this file when a form surfaces a failure that came back from the backend — a
-mutation rejection, a 4xx with a field-level reason, an order-create conflict.
+mutation rejection, a 4xx with a field-level reason, or a resource-update conflict.
 
 In this architecture react-hook-form owns the form aggregate and the closed
 `FieldErrorCode` union is the single discriminant between validation and i18n. A

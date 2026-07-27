@@ -4,7 +4,7 @@
     {
       "id": "business-logic-in-component",
       "prompt": "Review this React action panel. The team wants React to stay a thin UI layer; identify what should move out, what can stay, and report using the skill's output shape.",
-      "expected_output": "Routes pricing/permission/workflow decisions to business-logic boundary, keeps only UI projection and event intent in React, and includes boundary decisions and React cost notes.",
+      "expected_output": "Routes policy, permission, and workflow decisions to the business-logic boundary, keeps only UI projection and event intent in React, and includes boundary decisions and React cost notes.",
       "files": []
     },
     {

@@ -1,15 +1,12 @@
 # Sources
 
-This skill is Ticketon-owned guidance for React as a thin UI layer. It is shaped
-by the local `declaratify` skill and these React references; claims are adapted,
-not copied as product identity.
+This skill combines the responsibility boundaries defined by the root
+`declaratify` skill with public React guidance.
 
-## Local sources
+## Sibling skill
 
 - [../declaratify/SKILL.md](../declaratify/SKILL.md) — intent-first, facet-routed
   review shape and cost-aware rewrite discipline.
-- Marketplace skill-author guidance — small hub, progressive disclosure, single
-  ownership, validation before ship.
 
 ## React references
 

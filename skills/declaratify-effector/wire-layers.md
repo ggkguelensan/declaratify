@@ -13,12 +13,16 @@ models.
 ```ts
 type WireDeps = {
   $$transport: TransportModel;
-  $$cart: CartModel;
-  $visibleEntity: Store<Entity | null>;
+  $$selection: SelectionModel;
+  $visibleItem: Store<Item | null>;
 };
 
-export function wireSeatInteraction({ $$transport, $$cart, $visibleEntity }: WireDeps) {
-  sample({ clock: $$transport.clicked, source: $visibleEntity, target: $$cart.addRequested });
+export function wireItemSelection({ $$transport, $$selection, $visibleItem }: WireDeps) {
+  sample({
+    clock: $$transport.clicked,
+    source: $visibleItem,
+    target: $$selection.addRequested,
+  });
 }
 ```
 
@@ -28,5 +32,5 @@ export function wireSeatInteraction({ $$transport, $$cart, $visibleEntity }: Wir
 - Use `$$` for model deps and `$` for store deps.
 - Wires should not own durable business state unless they intentionally return a
   projected model extension.
-- Name why the edge exists: transport-to-state, seat-interaction, cart-sync.
+- Name why the edge exists: transport-to-state, item-selection, view-sync.
 - Keep pure transforms outside the wire when they are more than a small adapter.

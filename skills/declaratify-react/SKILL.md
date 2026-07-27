@@ -14,7 +14,7 @@ description: >
 
 declaratify-react makes React read as a thin UI projection instead of a business
 workflow engine. Components should describe visual states, collect user intent,
-and call outside decisions; domain rules, pricing, permissions, validation,
+and call outside decisions; domain rules, eligibility, permissions, validation,
 workflow policy, and data shaping that is not UI-specific belong outside React.
 
 ## Boundary
@@ -74,7 +74,7 @@ Report exactly:
 
 | Facet | File | Consult when you see |
 | --- | --- | --- |
-| Business logic boundary | [business-logic.md](business-logic.md) | pricing, permissions, validation, workflow policy, data shaping, API orchestration inside components |
+| Business logic boundary | [business-logic.md](business-logic.md) | eligibility, permissions, validation, workflow policy, data shaping, API orchestration inside components |
 | Component shape | [component-shape.md](component-shape.md) | god components, mixed container/presenter/layout concerns, unclear screen/component job |
 | State and Effects | [state-effects.md](state-effects.md) | redundant state, derived state in Effects, event work in Effects, external synchronization |
 | Hooks | [hooks.md](hooks.md) | custom hooks, dependency arrays, hook rule pressure, hidden stateful logic |

@@ -8,12 +8,12 @@
     },
     {
       "id": "permission-inside-guard",
-      "prompt": "A router beforeLoad callback fetches permissions and implements all purchase eligibility rules before redirecting to checkout or an error page.",
-      "expected_output": "Keeps redirect adaptation in navigation but moves permission and purchase eligibility behind a business-logic interface. Routes transport and cached data to their owners, specifies replace/push behavior, and makes the decision testable without booting the router."
+      "prompt": "A router beforeLoad callback fetches permissions and implements all operation eligibility rules before redirecting to a target or an error page.",
+      "expected_output": "Keeps redirect adaptation in navigation but moves permission and operation eligibility behind a business-logic interface. Routes transport and cached data to their owners, specifies replace/push behavior, and makes the decision testable without booting the router."
     },
     {
       "id": "effect-driven-navigation",
-      "prompt": "After submit, a React effect watches mutation success and calls navigate('/orders/' + id). Sometimes it navigates twice in development.",
+      "prompt": "After submit, a React effect watches mutation success and calls navigate('/resources/' + id). Sometimes it navigates twice in development.",
       "expected_output": "Removes Effect-driven navigation and makes the successful command outcome trigger one explicit navigation transition. Names the destination contract, chooses push or replace deliberately, preserves link semantics elsewhere, and routes mutation/cache behavior away from navigation."
     },
     {

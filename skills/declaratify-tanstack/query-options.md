@@ -8,12 +8,12 @@ invalidate.
 Prefer one `<domain>QO` object per domain:
 
 ```ts
-export const orderQO = {
-  all: () => ['order'] as const,
-  list: (params: OrderListParams) =>
+export const resourceQO = {
+  all: () => ['resource'] as const,
+  list: (params: ResourceListParams) =>
     queryOptions({
-      queryKey: [...orderQO.all(), 'list', params] as const,
-      queryFn: ({ signal }) => api.orders.list(params, { signal }),
+      queryKey: [...resourceQO.all(), 'list', params] as const,
+      queryFn: ({ signal }) => api.resources.list(params, { signal }),
       staleTime: 60_000,
     }),
 };

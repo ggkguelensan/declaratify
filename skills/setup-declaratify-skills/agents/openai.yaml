@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setup declaratify skills"
+  short_description: "Install declaratify safely for the active agent host"
+  default_prompt: "Inspect my agent environment and safely install or update the declaratify skill family."

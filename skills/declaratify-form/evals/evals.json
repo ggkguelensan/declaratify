@@ -9,16 +9,16 @@
     {
       "id": "formstate-isvalid-freezes-submit",
       "prompt": "The submit button is disabled via formState.isValid. Under mode onBlur the button stays greyed out even after the user has typed valid values into every field. How do we fix submittability?",
-      "expected_output": "Identifies coupling to formState.isValid, which is lazy under onBlur and freezes the button grey. Splits the two decoupled gates: derive submittability (Gate 1) from an eager schema.safeParse(useWatch({ control })).success, named isSubmittable/isPayable, and keep error display (Gate 2) keyed to per-field fieldState.error presence. Makes the control aria-disabled rather than native disabled, with onClick calling e.preventDefault() and form.trigger(). Owns this under submit gates."
+      "expected_output": "Identifies coupling to formState.isValid, which is lazy under onBlur and freezes the button grey. Splits the two decoupled gates: derive submittability (Gate 1) from an eager schema.safeParse(useWatch({ control })).success, named isSubmittable, and keep error display (Gate 2) keyed to per-field fieldState.error presence. Makes the control aria-disabled rather than native disabled, with onClick calling e.preventDefault() and form.trigger(). Owns this under submit gates."
     },
     {
       "id": "repeated-field-boilerplate",
       "prompt": "Every field in this form repeats the same FormField -> FormItem -> FormControl -> Input -> FieldErrorText boilerplate at each call site, and someone proposes a config-driven AutoForm that renders fields=[{name,type}]. What is the right decomposition?",
-      "expected_output": "Centralizes the invariants in a bound TextField (wires FormField -> FormItem -> FormControl -> Input -> FieldErrorText and sets variant by fieldState.error, centralizing Gate 2) and a SubmitButton (centralizing Gate 1), both produced by a per-app createFormKit factory that injects UI atoms so the logic lives once and UI stays per-app. REJECTS the config-driven AutoForm: it breaks the Lingui macro, loses Path<T> type-safety, and collapses on dynamic-array IIN, wizard steps, and mode-switch fields. Routes the raw input affordance to declaratify-react."
+      "expected_output": "Centralizes the invariants in a bound TextField (wires FormField -> FormItem -> FormControl -> Input -> FieldErrorText and sets variant by fieldState.error, centralizing Gate 2) and a SubmitButton (centralizing Gate 1), both produced by a per-application createFormKit factory that injects UI atoms so the logic lives once and UI stays local. REJECTS the config-driven AutoForm: it breaks the Lingui macro, loses Path<T> type-safety, and collapses on dynamic field arrays, wizard steps, and mode-switch fields. Routes the raw input affordance to declaratify-react."
     },
     {
       "id": "server-error-side-channel",
-      "prompt": "A backend validation error from the order-create mutation is stored in a side-channel useState(apiError) and rendered in a banner separate from the field errors. How should the server error flow?",
+      "prompt": "A backend validation error from a server-write mutation is stored in a side-channel useState(apiError) and rendered in a banner separate from the field errors. How should the server error flow?",
       "expected_output": "Routes the server error through the same pipeline: mapBackendError(err) returns a FieldErrorCode token injected into RHF via form.setError(field, { message: TOKEN }), which flows the same matchFieldError -> FieldErrorText path, not a side-channel useState(apiError). Notes it is set after submit and does not participate in Gate-1's eager safeParse, so a server error never freezes the button. Owns only the error-to-token adapter; routes the mutation/cache/keys to declaratify-tanstack."
     }
   ]

@@ -21,4 +21,4 @@ orchestration, cross-domain reactions, Gate lifecycle, and event semantics.
 ## Anti-patterns
 
 Do not mirror query data into stores by default. Do not make React coordinate a
-checkout/payment/search workflow just because query hooks are available there.
+multi-step application workflow just because query hooks are available there.
