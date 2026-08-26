@@ -1,0 +1,29 @@
+{
+  "skill_name": "declaratify-playwright-behavioral-specs",
+  "evals": [
+    {
+      "id": "linear-declarative-scenario",
+      "prompt": "Review a Playwright happy-path spec that extracts every value into constants, calculates expected totals in the test, branches by project name, and calls raw page locators between POM methods.",
+      "expected_output": "Rewrites the spec as one chronological user journey, keeps behavior-defining inputs and expected outputs explicit inline even when repeated, removes calculations and project branches from the spec, and moves locator, formatting, waiting, and responsive mechanics behind the owning POM interfaces.",
+      "files": []
+    },
+    {
+      "id": "deep-reusable-pom",
+      "prompt": "A scenario POM knows fixture IDs and array positions, exposes getButtonLocator(), and declares itemCount as 1 | 2 because those are the only current fixtures. Review its design.",
+      "expected_output": "Flags fixture coupling and a shallow DOM-shaped interface. Preserves the transport width as itemCount: number, makes locators private, discovers eligibility through observable UI, composes reusable page/region modules, and exposes small human-oriented methods such as findAnEligibleItem() and startTheAction().",
+      "files": []
+    },
+    {
+      "id": "semantic-locator-audit",
+      "prompt": "A suite locates every control by data-testid and uses nth() to distinguish repeated cards, although the controls have visible labels. How should it change?",
+      "expected_output": "Treats the selector difficulty as accessibility feedback, prefers role plus accessible name and label locators, scopes repeated actions through named semantic containers, avoids positional selectors, and retains test IDs only for elements with no honest human-facing semantic identity.",
+      "files": []
+    },
+    {
+      "id": "synthetic-polling-contract",
+      "prompt": "Design a synthetic Playwright test for a UI that polls while state is pending and should show a terminal message after the server changes several seconds later. The existing test sleeps and then asserts an internal request count.",
+      "expected_output": "Models a contract-valid in-memory state machine whose delay starts when pending behavior begins, keeps interception and time mechanics outside the spec, waits through a web-first assertion for the terminal user-visible outcome, avoids exact polling cadence unless contractual, validates fulfilled DTOs against endpoint schemas, and fails unexpected application API requests.",
+      "files": []
+    }
+  ]
+}

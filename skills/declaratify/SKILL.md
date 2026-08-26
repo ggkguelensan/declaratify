@@ -4,10 +4,11 @@ description: >
   Use as the root orchestrator for the declaratify skill family. Route a review
   or refactor across TypeScript/JavaScript mechanics, runtime schema boundaries,
   URL/navigation contracts, React UI seams, Effector reactive app-model
-  orchestration, and TanStack adapter/cache contracts. Trigger on declaratify,
-  self-describing code, declarative readability, confusing logic, validation or
-  navigation boundaries, cross-layer refactors, or deciding which
-  declaratify-* skill should own a finding.
+  orchestration, TanStack adapter/cache contracts, and Playwright behavioral
+  specifications. Trigger on declaratify, self-describing code, declarative
+  readability, confusing logic, validation or navigation boundaries,
+  cross-layer refactors, or deciding which declaratify-* skill should own a
+  finding.
 ---
 
 # declaratify
@@ -35,8 +36,8 @@ Name the intent first; route to the owning layer before rewriting.
    choosing a rewrite.
 2. **Classify the layer.** Decide whether each finding is TS/JS mechanics,
    runtime schema contract, navigation/URL lifecycle, React UI, Effector app
-   model/integration orchestration, TanStack adapter/cache/options, or a
-   cross-layer seam.
+   model/integration orchestration, TanStack adapter/cache/options, Playwright
+   behavioral specification, or a cross-layer seam.
 3. **Call the owning skill.** Read the routed `declaratify-*` skill and use its
    facet gates.
 4. **Resolve seams explicitly.** If a finding crosses layers, assign the decision
@@ -57,6 +58,7 @@ Name the intent first; route to the owning layer before rewriting.
 | Effector stores/events/effects, model factories, Gates, `.wire` layers, external-system orchestration | [declaratify-effector](../declaratify-effector/SKILL.md) | Reactive app model and integration workflows |
 | TanStack Router/Query implementation, QueryClient, query/mutation options factories, query keys, cache lifecycle | [declaratify-tanstack](../declaratify-tanstack/SKILL.md) | TanStack adapter mechanics and server-cache contracts |
 | Form aggregate: React-Hook-Form state, zod/mini schema, standard-schema resolver, code-token error model, decoupled submit gates, form-kit factory | [declaratify-form](../declaratify-form/SKILL.md) | Form-aggregate validation, error tokens, and submit contracts |
+| Playwright user journeys, scenario readability, POM seams, semantic locators, synthetic route stubs, polling, responsive projects, screenshots | [declaratify-playwright-behavioral-specs](../declaratify-playwright-behavioral-specs/SKILL.md) | Declarative browser behavior specifications and test architecture |
 
 ## Cross-layer seam rules
 
@@ -76,6 +78,11 @@ Name the intent first; route to the owning layer before rewriting.
   what the runtime schema accepts, returns, and reports. The form hands field
   render to React, server mutations to TanStack, and language mechanics to
   TypeScript.
+- Playwright specs own user-visible behavioral meaning. Page-object modules own
+  UI interaction mechanics, while synthetic infrastructure owns intercepted
+  transport, time, and contract-checked fixture behavior. Schema design still
+  routes to `declaratify-schema` when the finding is not specific to the test
+  harness.
 - TypeScript mechanics belong to `declaratify-ts` after the architectural owner is
   known.
 
