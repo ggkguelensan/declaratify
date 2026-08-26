@@ -1,0 +1,4 @@
+interface:
+  display_name: "Declaratify Playwright Behavioral Specs"
+  short_description: "Design declarative Playwright user journeys"
+  default_prompt: "Use $declaratify-playwright-behavioral-specs to review this Playwright user journey and its POM, synthetic transport, async behavior, project coverage, and visual evidence."

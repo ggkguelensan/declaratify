@@ -46,6 +46,7 @@ The root skill keeps the final review unified after routing those findings.
 | [`declaratify-effector`](skills/declaratify-effector/SKILL.md) | Effector app models, factories, reactive graphs, wires, Gates, and external-system orchestration |
 | [`declaratify-tanstack`](skills/declaratify-tanstack/SKILL.md) | TanStack Router/Query adapter mechanics, options factories, query keys, mutations, and cache lifecycle |
 | [`declaratify-form`](skills/declaratify-form/SKILL.md) | Form aggregates, React Hook Form lifecycle, schema integration, stable error tokens, field seams, and submit gates |
+| [`declaratify-playwright-behavioral-specs`](skills/declaratify-playwright-behavioral-specs/SKILL.md) | Declarative Playwright user journeys, deep POM composition, semantic locators, synthetic contracts, async behavior, responsive projects, and visual evidence |
 | [`setup-declaratify-skills`](skills/setup-declaratify-skills/SKILL.md) | Safe installation, updates, legacy migration, host detection, and user/project scope selection |
 
 Each directory is a self-contained skill rooted at `SKILL.md`. Supporting facet
@@ -101,6 +102,12 @@ invalidation.
 Use declaratify-form to separate form submittability from field-error display.
 ```
 
+```text
+Use declaratify-playwright-behavioral-specs to make this Playwright journey read
+top to bottom while hiding DOM, transport, timing, and responsive mechanics
+behind reusable interfaces.
+```
+
 ## How a root review works
 
 The root skill follows this sequence:
@@ -109,7 +116,7 @@ The root skill follows this sequence:
    code should express.
 2. **Classify each finding.** Route it to language mechanics, runtime schema,
    navigation/URL lifecycle, React UI, Effector app model, TanStack
-   adapter/cache, or form aggregate.
+   adapter/cache, form aggregate, or Playwright behavioral specification.
 3. **Assign the seam.** Separate the decision owner from the adapter that
    connects it to another layer.
 4. **Consult focused guidance.** Load only the facet files relevant to the
@@ -297,6 +304,7 @@ metadata, bilingual README coverage, and the installer's safety contract.
     ├── declaratify-effector/
     ├── declaratify-tanstack/
     ├── declaratify-form/
+    ├── declaratify-playwright-behavioral-specs/
     └── setup-declaratify-skills/
 ```
 

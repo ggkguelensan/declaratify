@@ -47,6 +47,7 @@ TypeScript/JavaScript-приложений в сторону самопоясн�
 | [`declaratify-effector`](skills/declaratify-effector/SKILL.md) | Effector app models, factories, reactive graphs, wires, Gates и orchestration внешних систем |
 | [`declaratify-tanstack`](skills/declaratify-tanstack/SKILL.md) | Adapter mechanics TanStack Router/Query, options factories, query keys, mutations и cache lifecycle |
 | [`declaratify-form`](skills/declaratify-form/SKILL.md) | Form aggregates, lifecycle React Hook Form, подключение схемы, стабильные error tokens, field seams и submit gates |
+| [`declaratify-playwright-behavioral-specs`](skills/declaratify-playwright-behavioral-specs/SKILL.md) | Декларативные пользовательские сценарии Playwright, композиция глубоких POM, семантические локаторы, синтетические контракты, async-поведение, responsive-проекты и визуальные свидетельства |
 | [`setup-declaratify-skills`](skills/setup-declaratify-skills/SKILL.md) | Безопасная установка, обновление, миграция старой структуры, определение host и выбор user/project scope |
 
 Каждая директория — самостоятельный skill с точкой входа `SKILL.md`. Рядом
@@ -104,6 +105,12 @@ invalidation.
 ошибок полей.
 ```
 
+```text
+Используй declaratify-playwright-behavioral-specs, чтобы сценарий Playwright
+читался строго сверху вниз, а DOM, transport, timing и responsive-механика были
+скрыты за переиспользуемыми interfaces.
+```
+
 ## Как работает корневое ревью
 
 Корневой skill выполняет следующую последовательность:
@@ -112,7 +119,7 @@ invalidation.
    которую должен выражать код.
 2. **Классифицирует находки.** Направляет их в языковую механику, runtime schema,
    navigation/URL lifecycle, React UI, Effector app model, TanStack
-   adapter/cache или form aggregate.
+   adapter/cache, form aggregate или Playwright behavioral specification.
 3. **Определяет seam.** Отделяет владельца решения от adapter, соединяющего его
    с другим слоем.
 4. **Подключает focused guidance.** Читает только facet-файлы, относящиеся к
@@ -304,6 +311,7 @@ Markdown-ссылки, plugin metadata, полноту обеих README и safe
     ├── declaratify-effector/
     ├── declaratify-tanstack/
     ├── declaratify-form/
+    ├── declaratify-playwright-behavioral-specs/
     └── setup-declaratify-skills/
 ```
 

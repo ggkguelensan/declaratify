@@ -11,6 +11,7 @@ const expectedSkills = [
   "declaratify-effector",
   "declaratify-form",
   "declaratify-navigation",
+  "declaratify-playwright-behavioral-specs",
   "declaratify-react",
   "declaratify-schema",
   "declaratify-tanstack",
