@@ -108,6 +108,59 @@ top to bottom while hiding DOM, transport, timing, and responsive mechanics
 behind reusable interfaces.
 ```
 
+## TypeScript and JavaScript: `declaratify-ts`
+
+Use [`declaratify-ts`](skills/declaratify-ts/SKILL.md) when you can follow the
+syntax but still have to reconstruct what the code means. It reviews local
+TS/JS decisions: how names describe the domain, how data moves, where state
+changes, and how callers discover success or failure.
+
+The starting point is a plain-language sentence such as “build route
+registrations, then register them.” The resulting code should make that intent
+visible:
+
+```ts
+const registrations = buildRouteRegistrations(config);
+registerRoutes(router, registrations);
+```
+
+Here, the first function derives data; the second owns the side effect. The
+skill can keep a loop, `push`, or `Map.set` inside the appropriate function
+when that is the clearest and cheapest implementation.
+
+| Area | What the review looks for |
+| --- | --- |
+| Names | Domain names, predicates such as `canPublish`, and commands that reveal their side effects |
+| Mutation and control flow | Private construction, necessary state changes, named skip predicates, and clear guards |
+| Failure | Recoverable outcomes visible in a type, early returns, and exception conversion at the IO boundary |
+| Types | Explicit public and domain contracts, inferred local values, and alternatives to avoidable casts |
+| Comments | Explanations of why, invariants, and legal requirements; removal of comments that merely restate code |
+| Cost and compatibility | Time, memory, branches, allocations, runtime behavior, and support for newly introduced APIs |
+
+A rewrite must be no worse on the expected path unless you explicitly accept
+a tradeoff. For example, repeatedly spreading a growing accumulator can turn
+linear construction into quadratic copying; a `filter().map()` chain may add
+an intermediate array. Clear local mutation can be the better result.
+
+Recoverable domain failures can use a small native `Result<T, E>` union and an
+early return. Existing framework outcomes, such as `safeParse` results, are
+consumed directly. Exceptions remain appropriate for programmer bugs and
+broken invariants.
+
+Try it with:
+
+```text
+Use declaratify-ts to review this function. State its domain intent, review
+names, mutation, control flow, errors, types, and comments, and explain which
+changes to rewrite, isolate, or keep. Include cost and runtime notes where
+they affect the decision.
+```
+
+The report gives the intent, findings grouped by their owning facet, a
+**rewrite / isolate / keep** decision with its reason, and relevant cost notes.
+For problems spanning UI, business orchestration, schemas, or cache ownership,
+start with the root `declaratify` skill so each finding reaches its owner.
+
 ## How a root review works
 
 The root skill follows this sequence:
